@@ -27,7 +27,8 @@ class DatawrapperSession {
         session_cache_limiter(false);
         $ses = 'DW-SESSION';
         $lifetime = 86400 * 90;  // 90 days
-        session_set_cookie_params($lifetime);
+        $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        session_set_cookie_params($lifetime, '/', '', $secure, true);
         session_name($ses);
         //if(!session_id()) session_regenerate_id();
         session_start();
@@ -126,6 +127,7 @@ class DatawrapperSession {
             $chart->setGuestSession('');
             $chart->save();
         }
+        session_regenerate_id(true); // a session id from before the login must not stay valid
     }
 
     public static function logout() {

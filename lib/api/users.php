@@ -27,8 +27,6 @@ $app->get('/users/:id', function($id) use ($app) {
     }
 });
 
-define('DW_TOKEN_SALT', 'aVyyrmc2UpoZGJ3SthaKyGrFzaV3Z37iuFU4x5oLb_aKmhopz5md62UHn25Gf4ti');
-
 require_once('../../lib/utils/check_email.php');
 
 function email_exists($email) {
@@ -62,7 +60,7 @@ $app->post('/users', function() use ($app) {
     $user->setCreatedAt(time());
     $user->setEmail($data->email);
     $user->setPwd($data->pwd);
-    $user->setActivateToken(hash_hmac('sha256', $data->email.'/'.$data->pwd.time(), DW_TOKEN_SALT));
+    $user->setActivateToken(bin2hex(openssl_random_pseudo_bytes(32)));
     $user->save();
     $result = $user->toArray();
 

@@ -97,11 +97,13 @@ class ChartQuery extends BaseChartQuery {
     /*
      * generate a random id string for charts
      */
-    protected static function _rand_chars($l, $u = FALSE) {
-        // implementation taken from http://www.php.net/manual/de/function.rand.php#87487
+    protected static function _rand_chars($l) {
         $c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890";
-        if (!$u) for ($s = '', $i = 0, $z = strlen($c)-1; $i < $l; $x = rand(0,$z), $s .= $c{$x}, $i++);
-        else for ($i = 0, $z = strlen($c)-1, $s = $c{rand(0,$z)}, $i = 1; $i != $l; $x = rand(0,$z), $s .= $c{$x}, $s = ($s{$i} == $s{$i-1} ? substr($s,0,-1) : $s), $i=strlen($s));
+        $s = '';
+        while (strlen($s) < $l) {
+            $x = ord(openssl_random_pseudo_bytes(1));
+            if ($x < 248) $s .= $c[$x % 62]; // 248 = 4 * 62, keeps all characters equally likely
+        }
         return $s;
     }
 

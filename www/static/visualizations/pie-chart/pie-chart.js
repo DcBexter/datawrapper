@@ -36,7 +36,7 @@
             c.or_sq = c.or * c.or;
             c.ir_sq = c.ir * c.ir;
 
-            row = 0;
+            var row = 0;
             // 2d -> 1d
             if (!_.isUndefined(me.get('selected-row'))) {
                 row = me.get('selected-row');
@@ -103,7 +103,7 @@
             });
             reverse = min < total / series.length * 0.66 || max > total/series.length * 1.5;
 
-            sa = -HALF_PI;
+            var sa = -HALF_PI;
             if (reverse) sa += TWO_PI * (series[0].data[0] / total);
 
             me.__seriesAngles = {};
@@ -173,7 +173,7 @@
             var me = this, c = me.__canvas, a, match;
             x -= c.root.offset().left + c.cx;
             y -= c.root.offset().top + c.cy;
-            dist = x*x + y*y;
+            var dist = x*x + y*y;
             if (dist > c.or_sq || dist < c.ir_sq) return false;
             a = Math.atan2(y, x) + HALF_PI;
             if (a < 0) a += TWO_PI;

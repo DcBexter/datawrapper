@@ -155,7 +155,7 @@
             return t;
          };
 
-         parseDataArray = function(arrData, skipRows, emptyValue, firstRowIsHeader, firstColIsHeader) {
+         var parseDataArray = function(arrData, skipRows, emptyValue, firstRowIsHeader, firstColIsHeader) {
             var series = [],
                seriesNames = {},
                rowCount = arrData.length,

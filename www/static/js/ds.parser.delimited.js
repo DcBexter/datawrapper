@@ -152,7 +152,7 @@
         return t;
       };
 
-      parseDataArray = function(arrData, skipRows, emptyValue, firstRowIsHeader) {
+      var parseDataArray = function(arrData, skipRows, emptyValue, firstRowIsHeader) {
         var columns = [],
           columnData = {},
           rowCount = arrData.length,

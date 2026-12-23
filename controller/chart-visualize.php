@@ -12,7 +12,7 @@ $app->get('/chart/:id/visualize', function ($id) use ($app) {
                 $page = array(
                     'chartData' => $chart->loadData(),
                     'chart' => $chart,
-                    'visualizations' => get_visualizations_meta('', true),
+                    'visualizations' => get_visualizations_meta(),
                     'vis' => get_visualization_meta($chart->getType()),
                     'themes' => get_themes_meta()
                 );

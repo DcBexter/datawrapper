@@ -235,7 +235,7 @@
         getSeriesByLabel: function() {
             var me = this;
             if (me.__hoveredSeriesLabel) {
-                lbl = $(me.__hoveredSeriesLabel);
+                var lbl = $(me.__hoveredSeriesLabel);
                 if (me.__hoveredSeriesLabel.nodeName.toLowerCase() == 'span') lbl = lbl.parent();
                 if (lbl.data('series')) return lbl.data('series');
             }
