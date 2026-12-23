@@ -216,7 +216,7 @@
                 this.hoverDot = c.paper.circle(0, 0, me.theme.lineChart.hoverDotRadius).hide();
             }
 
-            if (true || me.theme.tooltips) {
+            if (true) {
                 el.mousemove(_.bind(me.onMouseMove, me));
             }
 
@@ -315,7 +315,7 @@
 
             // draw axis line
             if (domain[0] <= 0 && domain[1] >= 0) {
-                y = yscale(0);
+                var y = yscale(0);
                 me.path([['M', c.lpad, y], ['L', c.w - c.rpad,y]], 'axis')
                             .attr(me.theme.yAxis);
             }

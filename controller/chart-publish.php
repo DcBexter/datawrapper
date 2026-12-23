@@ -23,7 +23,7 @@ $app->get('/chart/:id/publish', function ($id) use ($app) {
         $page = array(
             'chartData' => $chart->loadData(),
             'chart' => $chart,
-            'visualizations' => get_visualizations_meta('', true),
+            'visualizations' => get_visualizations_meta(),
             'vis' => get_visualization_meta($chart->getType()),
             'iframe' => $iframe_src,
             'themes' => get_themes_meta()

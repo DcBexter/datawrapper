@@ -327,7 +327,7 @@
                 firstRowIsHeader: this.get('metadata.data.horizontal-header', true),
                 firstColumnIsHeader: this.get('metadata.data.vertical-header', true)
             };
-            me.__dataset = ds = new Datawrapper.Dataset(dsOpts);
+            var ds = me.__dataset = new Datawrapper.Dataset(dsOpts);
             ds.fetch({
                 success: function() {
                     callback(ds);
@@ -350,7 +350,7 @@
                     firstRowIsHeader: this.get('metadata.data.horizontal-header', true),
                     firstColumnIsHeader: this.get('metadata.data.vertical-header', true)
                 };
-            me.__dataset = ds = new Datawrapper.Dataset(dsOpts);
+            var ds = me.__dataset = new Datawrapper.Dataset(dsOpts);
             ds.fetchRaw();
         },
 
@@ -367,7 +367,7 @@
 
         dataSeries: function(sortByFirstValue, reverseOrder) {
             var me = this;
-            ds = [];
+            var ds = [];
             me.__dataset.eachSeries(function(series, i) {
                 ds.push(series);
             });
@@ -704,7 +704,7 @@
             return t;
          };
 
-         parseDataArray = function(arrData, skipRows, emptyValue, firstRowIsHeader, firstColIsHeader) {
+         var parseDataArray = function(arrData, skipRows, emptyValue, firstRowIsHeader, firstColIsHeader) {
             var series = [],
                seriesNames = {},
                rowCount = arrData.length,

@@ -22,9 +22,6 @@
             chart_width = c.w - c.lpad - c.rpad,
             series_gap = 0.05, // pull from theme
             row_gap = 0.01;
-            if (!_.isUndefined(me.get('selected-row'))) {
-                row = me.get('selected-row');
-            }
 
             //if (row > me.chart.numRows() || row === undefined) row = 0;
             ///if (me.chart.numRows() > 3) {
@@ -128,7 +125,7 @@
                     xo = 0;
 
                 me.chart.__dataset.eachRow(function(r) {
-                    div = $('<div></div>');
+                    var div = $('<div></div>');
                     div.css({
                         background: me.getBarColor(null, r),
                         width: 12,
@@ -138,7 +135,7 @@
                         top: 1
                     });
                     l.append(div);
-                    lbl = me.label(xo + 15, 0, me.chart.__dataset.rowName(r), {
+                    var lbl = me.label(xo + 15, 0, me.chart.__dataset.rowName(r), {
                         valign: 'left',
                         root: l
                     });

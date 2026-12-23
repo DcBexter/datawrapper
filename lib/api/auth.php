@@ -82,7 +82,7 @@ $app->post('/account/reset-password', function() use($app) {
             return;
         }
 
-        $token = hash_hmac('sha256', $user->getEmail().'/'.$user->getPwd().'/'.microtime(), DW_TOKEN_SALT);
+        $token = bin2hex(openssl_random_pseudo_bytes(32));
         Action::logAction($user, 'reset-password', $token);
 
         $user->setResetPasswordToken($token);

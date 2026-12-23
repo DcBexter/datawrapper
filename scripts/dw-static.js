@@ -1,7 +1,7 @@
 #!/usr/bin/env phantomjs
 
 var page = new WebPage(),
-    address, output, size;
+    address, output, width, height;
 
 if (phantom.args.length < 2 || phantom.args.length > 5) {
     console.log('Usage: rasterize.js URL filename width height');
