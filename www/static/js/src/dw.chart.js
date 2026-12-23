@@ -72,7 +72,7 @@
 
         dataSeries: function(sortByFirstValue, reverseOrder) {
             var me = this;
-            ds = [];
+            var ds = [];
             me.__dataset.eachSeries(function(series, i) {
                 ds.push(series);
             });
