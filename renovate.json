@@ -1,23 +1,25 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests"
-  ],
-  "enabledManagers": [
-    "github-actions",
-    "npm",
-    "composer"
-  ],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "enabledManagers": ["github-actions", "npm", "composer"],
   "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 3,
   "automerge": true,
-  "ignorePaths": [
-    "**/node_modules/**",
-    "**/bower_components/**"
-  ],
-  "dependencyDashboard": true,
+  "ignorePaths": ["**/node_modules/**", "**/bower_components/**"],
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "automergeType": "pr",
   "platformAutomerge": true,
-  "ignoreTests": false
+  "ignoreTests": false,
+  "packageRules": [
+    {
+      "description": "One PR for all non-major updates to save CI runs",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "groupName": "non-major updates"
+    }
+  ],
+  "timezone": "Europe/Berlin",
+  "schedule": ["* * 1-3 * *"],
+  "updateNotScheduled": false
 }

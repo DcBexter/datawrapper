@@ -1,5 +1,9 @@
 # Datawrapper
 
+[![Build](https://img.shields.io/github/actions/workflow/status/DcBexter/datawrapper/maintenance.yml?branch=live&label=Build)](../../actions/workflows/maintenance.yml)
+[![Security](https://img.shields.io/github/actions/workflow/status/DcBexter/datawrapper/codeql.yml?branch=live&label=Security)](../../actions/workflows/codeql.yml)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/DcBexter)
+
 Historical portfolio snapshot. This repository preserves an early Datawrapper codebase; it is not the current Datawrapper service or a maintained production deployment.
 
 Datawrapper is a tool that enables to create enticing visualizations in seconds, without any programming skills.
