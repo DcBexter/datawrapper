@@ -18,4 +18,4 @@ Datawrapper was created by Mirko Lorenz, Nicolas Kayser-Bril and [Gregor Aisch](
 
 ---
 
-[License](LICENSE) · [Technical details](CONTRIBUTING.md)
+[License](LICENSE) · [Technical details](CONTRIBUTING.md) · [More software](https://dcbexter.github.io/en/)
